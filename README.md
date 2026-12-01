@@ -1,3 +1,11 @@
+EQUIPO PROYECTO FINAL
+
+Integrantes: 
+1- Fuentes Rosales Isis Jeanell
+2- Gonzales Martínez Daniel
+3- Noguez Ojeda Ricardo
+4- Perez Davila Ulises Alberto
+
 > [!IMPORTANT]
 > ## Equipos de proyecto: 4 integrantes
 >
