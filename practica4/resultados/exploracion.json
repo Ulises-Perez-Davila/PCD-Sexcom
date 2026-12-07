@@ -1,0 +1,27 @@
+{
+  "archivo": "ventas_online-ruido_100.csv",
+  "pareja": "Cazadores de bandides",
+  "seed": 1,
+  "dimensiones": {
+    "filas": 103,
+    "columnas": 9
+  },
+  "faltantes": {
+    "total": 33,
+    "por_columna": {
+      "id": 0,
+      "producto": 4,
+      "monto_venta": 4,
+      "minutos_en_sitio": 4,
+      "timestamp": 4,
+      "comentario_cliente": 4,
+      "email": 4,
+      "telefono": 5,
+      "direccion": 4
+    }
+  },
+  "duplicados": {
+    "n_filas_duplicadas": 3,
+    "porcentaje": 2.912621359223301
+  }
+}
