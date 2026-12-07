@@ -23,5 +23,43 @@
   "duplicados": {
     "n_filas_duplicadas": 3,
     "porcentaje": 2.912621359223301
+  },
+  "agrupacion_por_categoria": {
+    "columna": "producto",
+    "promedio_numerica_1_por_categoria": {
+      "Audifonos": 1053.9,
+      "CAMARA": 877.28,
+      "Camara": 1644.23,
+      "Impresora": 962.8,
+      "LAPTOP": 6171.04,
+      "Laptop": 981.03,
+      "Monitor": 2178.11,
+      "Mouse": 2136.09,
+      "Tablet": 1106.76,
+      "Teclado": 3135.98,
+      "monitor": 816.2
+    },
+    "categoria_promedio_mas_alto": {
+      "valor": "LAPTOP",
+      "promedio": 6171.04
+    },
+    "categoria_promedio_mas_bajo": {
+      "valor": "monitor",
+      "promedio": 816.2
+    }
+  },
+  "validacion_email": {
+    "patron_usado": "^[^@\\s]+@[^@\\s]+\\.[a-zA-Z]{2,}$",
+    "total_no_nulos": 99,
+    "validos": 91,
+    "invalidos": 8,
+    "porcentaje_invalidos": 8.08,
+    "ejemplos_invalidos": [
+      "renatajimenez3 @ gmail.com",
+      "carlos_jimenez49@",
+      "diego_lopez92 @ live.com",
+      "juan.reyes34@live",
+      "luis_martinez61yahoo.com"
+    ]
   }
 }
