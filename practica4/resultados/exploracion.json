@@ -1,65 +1,108 @@
 {
-  "archivo": "ventas_online-ruido_100.csv",
+  "archivo": "ventas_online-ruido_100000.csv",
   "pareja": "Cazadores de bandides",
   "seed": 1,
   "dimensiones": {
-    "filas": 103,
+    "filas": 103000,
     "columnas": 9
   },
-  "faltantes": {
-    "total": 33,
+  "valores_faltantes": {
+    "total": 32982,
     "por_columna": {
       "id": 0,
-      "producto": 4,
-      "monto_venta": 4,
-      "minutos_en_sitio": 4,
-      "timestamp": 4,
-      "comentario_cliente": 4,
-      "email": 4,
-      "telefono": 5,
-      "direccion": 4
+      "producto": 4130,
+      "monto_venta": 4134,
+      "minutos_en_sitio": 4128,
+      "timestamp": 4116,
+      "comentario_cliente": 4105,
+      "email": 4121,
+      "telefono": 4131,
+      "direccion": 4117
     }
   },
   "duplicados": {
-    "n_filas_duplicadas": 3,
-    "porcentaje": 2.912621359223301
+    "n_filas_duplicadas": 3000,
+    "porcentaje": 2.91
   },
   "agrupacion_por_categoria": {
     "columna": "producto",
     "promedio_numerica_1_por_categoria": {
-      "Audifonos": 1053.9,
-      "CAMARA": 877.28,
-      "Camara": 1644.23,
-      "Impresora": 962.8,
-      "LAPTOP": 6171.04,
-      "Laptop": 981.03,
-      "Monitor": 2178.11,
-      "Mouse": 2136.09,
-      "Tablet": 1106.76,
-      "Teclado": 3135.98,
-      "monitor": 816.2
+      "  Audifonos  ": 2422.48,
+      "  Camara  ": 2032.72,
+      "  Impresora  ": 2239.64,
+      "  Laptop  ": 1526.77,
+      "  Monitor  ": 2107.81,
+      "  Mouse  ": 1992.01,
+      "  Tablet  ": 1570.32,
+      "  Teclado  ": 1596.53,
+      "AUDIFONOS": 2000.86,
+      "Audifonos": 1704.66,
+      "CAMARA": 1600.19,
+      "Camara": 1831.68,
+      "IMPRESORA": 1593.99,
+      "Impresora": 1791.74,
+      "LAPTOP": 1875.07,
+      "Laptop": 1907.41,
+      "MONITOR": 1618.57,
+      "MOUSE": 2018.52,
+      "Monitor": 1709.86,
+      "Mouse": 1839.3,
+      "TABLET": 2502.48,
+      "TECLADO": 1942.94,
+      "Tablet": 1742.07,
+      "Teclado": 1891.43,
+      "audifonos": 1408.57,
+      "camara": 1830.69,
+      "impresora": 1454.6,
+      "laptop": 2675.35,
+      "monitor": 1756.51,
+      "mouse": 2184.96,
+      "tablet": 2071.69,
+      "teclado": 1638.08
     },
     "categoria_promedio_mas_alto": {
-      "valor": "LAPTOP",
-      "promedio": 6171.04
+      "valor": "laptop",
+      "promedio": 2675.35,
+      "filas": 240
     },
     "categoria_promedio_mas_bajo": {
-      "valor": "monitor",
-      "promedio": 816.2
+      "valor": "audifonos",
+      "promedio": 1408.57,
+      "filas": 237
     }
   },
   "validacion_email": {
     "patron_usado": "^[^@\\s]+@[^@\\s]+\\.[a-zA-Z]{2,}$",
-    "total_no_nulos": 99,
-    "validos": 91,
-    "invalidos": 8,
-    "porcentaje_invalidos": 8.08,
+    "total_no_nulos": 98879,
+    "validos": 90997,
+    "invalidos": 7882,
+    "porcentaje_invalidos": 7.97,
     "ejemplos_invalidos": [
-      "renatajimenez3 @ gmail.com",
-      "carlos_jimenez49@",
-      "diego_lopez92 @ live.com",
-      "juan.reyes34@live",
-      "luis_martinez61yahoo.com"
+      "josemartinez36@@yahoo.com",
+      "andrea.morales22@gmail",
+      "maria.gonzalez28 @ outlook.com",
+      "renatacastro86@outlook",
+      "maria.morales45gmail.com"
     ]
+  },
+  "validacion_telefono": {
+    "patron_usado": "^\\d{2}-\\d{4}-\\d{4}$",
+    "total_no_nulos": 98869,
+    "validos": 88986,
+    "invalidos": 9883,
+    "porcentaje_invalidos": 10.0,
+    "ejemplos_invalidos": [
+      "+52 80-6223-8242",
+      "59-7891-2",
+      "31-2701-3",
+      "(88) 0893-4955",
+      "(40) 6516-8227"
+    ]
+  },
+  "comparacion_con_p2": {
+    "promedio_numerica_1_p2_python": 1810.47,
+    "promedio_numerica_1_p4_pandas": 1810.47,
+    "diferencia": 0.0,
+    "nota": "No hay diferencia entre ambos, obtuvimos el mismo resultado asi que ambos son correctos"
   }
 }

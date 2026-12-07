@@ -3,7 +3,7 @@ import pandas as pd
 import re
 import json
 
-RUTA_CSV = "../../datos/ventas_online-ruido_100.csv"
+RUTA_CSV = "../../datos/ventas_online-ruido_100000.csv"
 RUTA_SALIDA = "../resultados/exploracion.json"
 
 TEMA = "ventas online"
@@ -13,17 +13,18 @@ NUMERICA_1 = "monto_venta"
 NUMERICA_2 = "minutos_en_sitio"
 COL_TEXTO = "comentario_cliente"
 
+RUTA_P2 = "../../practica2/resultados/analisis_python.json"
+
 archivo_nombre = RUTA_CSV.split("/")[-1]
 seed = 1
-
 
 # PASO 1
 df = pd.read_csv(RUTA_CSV, sep="|")
 
 print(df.columns)
 
-def dimensiones():
-    dim = df.shape
+def dimensiones(datos):
+    dim = datos.shape
 
     return {
         "filas": int(dim[0]),
@@ -31,51 +32,46 @@ def dimensiones():
     }
 
 # PASO 2
-def faltantes():
+def faltantes(datos):
 
     return {
-        "total": int(df.isna().sum().sum()),
+        "total": int(datos.isna().sum().sum()),
         "por_columna": {
-            "id": int(df["id"].isna().sum()),
-            CATEGORICA: int(df[CATEGORICA].isna().sum()),
-            NUMERICA_1: int(df[NUMERICA_1].isna().sum()),
-            NUMERICA_2: int(df[NUMERICA_2].isna().sum()),
-            "timestamp": int(df["timestamp"].isna().sum()),
-            COL_TEXTO: int(df[COL_TEXTO].isna().sum()),
-            "email": int(df["email"].isna().sum()),
-            "telefono": int(df["telefono"].isna().sum()),
-            "direccion": int(df["direccion"].isna().sum())
+            "id": int(datos["id"].isna().sum()),
+            CATEGORICA: int(datos[CATEGORICA].isna().sum()),
+            NUMERICA_1: int(datos[NUMERICA_1].isna().sum()),
+            NUMERICA_2: int(datos[NUMERICA_2].isna().sum()),
+            "timestamp": int(datos["timestamp"].isna().sum()),
+            COL_TEXTO: int(datos[COL_TEXTO].isna().sum()),
+            "email": int(datos["email"].isna().sum()),
+            "telefono": int(datos["telefono"].isna().sum()),
+            "direccion": int(datos["direccion"].isna().sum())
         }
     }
 
 # PASO 3
-def duplicados(filas):
-    n = int(df.duplicated(subset=df.columns[:9]).sum())
+def duplicados(datos):
+    n = int(datos.duplicated().sum())
 
     return {
         "n_filas_duplicadas": n,
-        "porcentaje": (n / filas) * 100 if filas > 0 else 0
+        "porcentaje": round((n / len(datos)) * 100, 2) if len(datos) > 0 else 0
     }
 
 #PASO 4
-def promedios():
-    datos = df[[CATEGORICA, NUMERICA_1]].copy()
+def promedios(datos):
+    columnas = datos[[CATEGORICA, NUMERICA_1]].copy()
 
-    datos[NUMERICA_1] = pd.to_numeric(
-        datos[NUMERICA_1], errors="coerce"
+    columnas[NUMERICA_1] = pd.to_numeric(
+        columnas[NUMERICA_1], errors="coerce"
     )
 
-    datos[CATEGORICA] = datos[CATEGORICA].str.strip()
+    columnas = columnas.dropna()
 
-    datos = datos.dropna()
-    datos = datos[datos[CATEGORICA] != ""]
+    agrupacion = columnas.groupby(CATEGORICA)[NUMERICA_1]
 
-    prom_categ = (
-        datos.groupby(CATEGORICA)[NUMERICA_1]
-        .mean()
-        .round(2)
-        .to_dict()
-    )
+    prom_categ = agrupacion.mean().round(2).to_dict()
+    filas_categ = agrupacion.size().to_dict()
 
     if not prom_categ:
         return {
@@ -103,62 +99,87 @@ def promedios():
         }
     }
 
-#PASO 5
+#PASO 5 y 6
 
-def val_email():
-    patron = "^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$"
-    RE_EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$")
+def val_col_STR(datos, columna, patron):
+    RE_EMAIL = re.compile(patron)
 
-    correos = df["email"]
+    valores = datos[columna]
     ejemplos = []
-    nulos=0
-    invalidos =0 
-    validos =0
-    for c in correos:
-        if pd.isna(c):
+    nulos = 0
+    invalidos = 0
+    validos = 0
+
+    for c in valores:
+        if pd.isna(c) or str(c).strip() == "":
             nulos += 1
-        elif RE_EMAIL.fullmatch(c):
-            validos +=1
+        elif RE_EMAIL.fullmatch(str(c)):
+            validos += 1
         else:
-            ejemplos.append(c)
-            invalidos+=1
-    no_nulos= invalidos+validos
-    
+            ejemplos.append(str(c))
+            invalidos += 1
+
+    no_nulos = invalidos + validos
+
     return {
         "patron_usado": patron,
         "total_no_nulos": no_nulos,
         "validos": validos,
         "invalidos": invalidos,
-        "porcentaje_invalidos": round((invalidos/no_nulos) * 100, 2),
+        "porcentaje_invalidos": round((invalidos / no_nulos) * 100, 2) if no_nulos > 0 else 0,
         "ejemplos_invalidos": ejemplos[:5]
     }
 
-#PASO 6
+#PASO 7
+def comparacion(datos):
+    with open(RUTA_P2, "r", encoding="utf-8") as f:
+        recuperado = json.load(f)
 
+    promedio_p2 = recuperado["estadisticas_numerica_1"]["promedio"]
+
+    promedio_p4 = pd.to_numeric(
+        datos[NUMERICA_1], errors="coerce"
+    ).mean()
+
+    promedio_p2 = round(float(promedio_p2), 2)
+    promedio_p4 = round(float(promedio_p4), 2)
+
+    diferencia = round(promedio_p4 - promedio_p2, 2)
+    
+    return {
+        "promedio_numerica_1_p2_python": promedio_p2,
+        "promedio_numerica_1_p4_pandas": promedio_p4,
+        "diferencia": diferencia,
+        "nota": "No hay diferencia entre ambos, obtuvimos el mismo resultado asi que ambos son correctos"
+    }
 
 
 class Dataset:
 
     def __init__(self, ruta):
         self.ruta = ruta
-        dim = dimensiones()
+        self.df = pd.read_csv(ruta, sep="|")
+        dim = dimensiones(self.df)
         self.columnas = dim["columnas"]
         self.filas = dim["filas"]
 
     def dim(self):
-        return dimensiones()
+        return dimensiones(self.df)
 
     def faltantes(self):
-        return faltantes()
+        return faltantes(self.df)
 
     def duplicados(self):
-        return duplicados(self.filas)
+        return duplicados(self.df)
 
     def promedios(self):
-        return promedios()
+        return promedios(self.df)
 
-    def val_email(self):
-        return val_email()
+    def val_col_STR(self, columna, patron):
+        return val_col_STR(self.df, columna, patron)
+
+    def comparacion(self):
+        return comparacion(self.df)
 
 
 d = Dataset(RUTA_CSV)
@@ -170,13 +191,17 @@ resultado = {
 
     "dimensiones": d.dim(),
 
-    "faltantes": d.faltantes(),
+    "valores_faltantes": d.faltantes(),
 
     "duplicados": d.duplicados(),
 
     "agrupacion_por_categoria": d.promedios(),
 
-    "validacion_email": d.val_email()
+    "validacion_email": d.val_col_STR("email", r"^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$"),
+
+    "validacion_telefono": d.val_col_STR("telefono", r"^\d{2}-\d{4}-\d{4}$"),
+
+    "comparacion_con_p2": d.comparacion()
 }
 
 
@@ -184,3 +209,6 @@ with open(RUTA_SALIDA, "w", encoding="utf-8") as f:
     json.dump(resultado, f, indent=2, ensure_ascii=False)
 
 print("Archivo escrito.")
+
+print("Duplicados por ID:", int(d.df["id"].duplicated().sum()))
+print("Duplicados por fila:", int(d.df.duplicated().sum()))
