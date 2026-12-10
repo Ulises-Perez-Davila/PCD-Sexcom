@@ -60,6 +60,40 @@ Al revisar la cantidad de filas de la categoria mas alta y baja pudimos notar qu
 
 ## Observaciones del profesor
 
+### Práctica 4 — evaluación (9-dic-2026)
+
+**Calificación: 94 / 100**
+
+Entregada el **6-dic-2026 a las 23:43**, dentro del plazo (la entrega cerraba el mar 8-dic), así que no lleva penalización por retraso.
+
+**Lo que destaca:** 13 funciones, la factorización más limpia del grupo: `val_col_STR()` es una sola función parametrizada por el patrón y la reutilizan para email y teléfono, en vez de copiarla dos veces. Todos los números salieron exactos, incluido el tratamiento de nulos, que es donde más gente se tropieza.
+
+**Criterios cubiertos al 100 %:** Nombres exactos de los entregables; Requisitos de Git (3+ commits, rama integrada); Encabezado del JSON: archivo, pareja, seed; `dimensiones` (separador `|` correcto); `valores_faltantes` (total y por columna); `duplicados`; `agrupacion_por_categoria` (`groupby`); `validacion_email` (regex con `.str`); `validacion_telefono` (regex con `.str`); `comparacion_con_p2`.
+
+**Observaciones:**
+
+1. El cálculo está bien y los conteos son correctos, pero la forma no es la que pedía el enunciado: hay que arreglarlo porque de la P5 en adelante se vuelve a revisar.
+2. En `val_col_STR()` (`practica4/src/exploracion_pandas.py`, línea 113) la validación es un `for c in valores:` que llama a `RE_EMAIL.fullmatch(str(c))` **fila por fila** — 103,000 llamadas en Python. El enunciado lo prohíbe en negrita: *"las validaciones con regex van con el accessor `.str` sobre la columna, no con un `for` que llame a `re.search` fila por fila"*.
+3. La versión vectorizada es casi la misma función y cabe en tres líneas: `no_nulos = datos[columna].dropna()`, luego `mask = no_nulos.str.fullmatch(patron)`, y de ahí `validos = mask.sum()`, `invalidos = (~mask).sum()` y `ejemplos = no_nulos[~mask].head(5).tolist()`. El `dropna()` de la primera línea es lo que hace innecesario su `if pd.isna(c)`, y además es del orden de cien veces más rápido.
+4. No es un detalle de estilo: el accessor `.str` aplicado a la columna entera era el contenido que se evaluaba en esta práctica, así que pierden la mitad del criterio de código.
+
+**Desglose:**
+
+| Criterio | Obtenido | Máximo |
+|---|:---:|:---:|
+| Nombres exactos de los entregables | 8 | 8 |
+| Requisitos de Git (3+ commits, rama integrada) | 8 | 8 |
+| Requisitos de código (3 funciones, pandas) | 6 | 12 |
+| Encabezado del JSON: archivo, pareja, seed | 6 | 6 |
+| `dimensiones` (separador `|` correcto) | 6 | 6 |
+| `valores_faltantes` (total y por columna) | 10 | 10 |
+| `duplicados` | 6 | 6 |
+| `agrupacion_por_categoria` (`groupby`) | 12 | 12 |
+| `validacion_email` (regex con `.str`) | 14 | 14 |
+| `validacion_telefono` (regex con `.str`) | 12 | 12 |
+| `comparacion_con_p2` | 6 | 6 |
+| **Total** | **94** | **100** |
+
 ### Práctica 3 — evaluación (16-nov-2026)
 
 **Calificación: 100 / 100**
