@@ -2,7 +2,6 @@ import pandas as pd
 import json
 from pathlib import Path
 
-# Rutas relativas al archivo del script para evitar errores de ejecución desde otros directorios
 BASE_DIR = Path(__file__).resolve().parent
 RUTA_CSV = BASE_DIR / "../../datos/ventas_online-ruido.csv"
 RUTA_SALIDA = BASE_DIR / "../resultados/exploracion.json"
