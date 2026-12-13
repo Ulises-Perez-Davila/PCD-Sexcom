@@ -1,0 +1,127 @@
+{
+  "archivo": "ventas_online-ruido_100000.csv",
+  "pareja": "Cazadores de bandides",
+  "seed": 1,
+  "valores_unicos_categorica": {
+    "columna": "producto",
+    "n_valores_unicos": 24,
+    "valores": [
+      "AUDIFONOS",
+      "Audifonos",
+      "CAMARA",
+      "Camara",
+      "IMPRESORA",
+      "Impresora",
+      "LAPTOP",
+      "Laptop",
+      "MONITOR",
+      "MOUSE",
+      "Monitor",
+      "Mouse",
+      "TABLET",
+      "TECLADO",
+      "Tablet",
+      "Teclado",
+      "audifonos",
+      "camara",
+      "impresora",
+      "laptop",
+      "monitor",
+      "mouse",
+      "tablet",
+      "teclado"
+    ]
+  },
+  "conteo_por_categoria": {
+    "Tablet": 11923,
+    "camara": 212,
+    "Impresora": 11713,
+    "Audifonos": 11719,
+    "Teclado": 11954,
+    "Monitor": 12033,
+    "Mouse": 11870,
+    "Camara": 11840,
+    "Laptop": 11949,
+    "tablet": 237,
+    "MOUSE": 246,
+    "CAMARA": 251,
+    "MONITOR": 224,
+    "monitor": 253,
+    "teclado": 246,
+    "LAPTOP": 213,
+    "mouse": 227,
+    "TABLET": 255,
+    "TECLADO": 271,
+    "impresora": 246,
+    "laptop": 251,
+    "IMPRESORA": 239,
+    "audifonos": 252,
+    "AUDIFONOS": 246
+  },
+  "categoria_mas_frecuente": {
+    "valor": "Monitor",
+    "conteo": 12033
+  },
+  "top_3_categorias": [
+    {
+      "valor": "Monitor",
+      "conteo": 12033
+    },
+    {
+      "valor": "Teclado",
+      "conteo": 11954
+    },
+    {
+      "valor": "Laptop",
+      "conteo": 11949
+    }
+  ],
+  "estadisticas_numerica_1": {
+    "columna": "monto_venta",
+    "n_valores_validos": 98866,
+    "minimo": -14634.3,
+    "maximo": 200325.6,
+    "promedio": 1810.47,
+    "mediana": 1037.17
+  },
+  "estadisticas_numerica_2": {
+    "columna": "minutos_en_sitio",
+    "n_valores_validos": 98872,
+    "minimo": -211.0,
+    "maximo": 3132.0,
+    "promedio": 21.16,
+    "mediana": 12.4
+  },
+  "promedio_por_categoria": {
+    "Audifonos": 1720.37,
+    "Impresora": 1802.18,
+    "TECLADO": 1942.94,
+    "impresora": 1454.6,
+    "Monitor": 1717.83,
+    "AUDIFONOS": 2000.86,
+    "Laptop": 1899.55,
+    "monitor": 1756.51,
+    "audifonos": 1408.57,
+    "camara": 1830.69,
+    "Mouse": 1842.42,
+    "MONITOR": 1618.57,
+    "mouse": 2184.96,
+    "LAPTOP": 1875.07,
+    "TABLET": 2502.48,
+    "Tablet": 1738.37,
+    "MOUSE": 2018.52,
+    "IMPRESORA": 1593.99,
+    "CAMARA": 1600.19,
+    "tablet": 2071.69,
+    "Camara": 1835.93,
+    "Teclado": 1884.9,
+    "laptop": 2675.35,
+    "teclado": 1638.08
+  },
+  "filtrado": {
+    "condicion": "monto_venta > 1468.54",
+    "umbral_usado": 1468.54,
+    "n_registros_que_cumplen": 9886,
+    "porcentaje": 10.0
+  }
+}
