@@ -136,6 +136,72 @@ def corregir_punto_decimal(datos):
 
     return datos, conteos
 
+# PASO 7:
+def eliminar_outliers(datos):
+    conteos = {}
+    for col in [NUMERICA_1, NUMERICA_2]:
+        media = datos[col].mean()
+        desv = datos[col].std()
+        inferior = media - 3 * desv
+        superior = media + 3 * desv
+
+        fuera = ((datos[col] < inferior) | (datos[col] > superior)).fillna(False)
+        conteos[col] = int(fuera.sum())
+        datos = datos.loc[~fuera].reset_index(drop=True)
+
+    return datos, conteos
+
+# PASO 8
+def tratar_faltantes(datos):
+    n_antes = len(datos)
+    cols_originales = [c for c in datos.columns if c != "email_valido"]
+    huecos_por_fila = datos[cols_originales].isna().sum(axis=1)
+    datos = datos.loc[huecos_por_fila <= 3].reset_index(drop=True)
+    filas_eliminadas = n_antes - len(datos)
+    imp_num1 = int(datos[NUMERICA_1].isna().sum())
+    datos[NUMERICA_1] = datos[NUMERICA_1].fillna(round(float(datos[NUMERICA_1].median()), 2))
+    imp_num2 = int(datos[NUMERICA_2].isna().sum())
+    datos[NUMERICA_2] = datos[NUMERICA_2].fillna(round(float(datos[NUMERICA_2].median()), 2))
+    imp_cat = int(datos[CATEGORICA].isna().sum())
+    moda = datos[CATEGORICA].mode(dropna=True)
+    if len(moda) > 0:
+        datos[CATEGORICA] = datos[CATEGORICA].fillna(moda.iloc[0])
+    return datos, {
+        "estrategia": "Eliminar filas con mas de 3 columnas vacias, imputar mediana en numericas y moda en categorica",
+        "filas_eliminadas_por_nulos": int(filas_eliminadas),
+        "valores_imputados_numerica_1": imp_num1,
+        "valores_imputados_numerica_2": imp_num2,
+        "valores_imputados_categorica": imp_cat
+    }
+
+
+# PASO 9
+def agrupar_limpios(datos):
+    agrupacion = datos.groupby(CATEGORICA)[NUMERICA_1]
+    prom_categ = agrupacion.mean().round(2).to_dict()
+
+    if not prom_categ:
+        return {
+            "promedio_numerica_1_por_categoria": {},
+            "categoria_promedio_mas_alto": None,
+            "categoria_promedio_mas_bajo": None
+        }
+
+    mayor = max(prom_categ, key=prom_categ.get)
+    menor = min(prom_categ, key=prom_categ.get)
+    return {
+        "promedio_numerica_1_por_categoria": prom_categ,
+        "categoria_promedio_mas_alto": {
+            "valor": mayor,
+            "promedio": prom_categ[mayor]
+        },
+        "categoria_promedio_mas_bajo": {
+            "valor": menor,
+            "promedio": prom_categ[menor]
+        }
+    }
+
+
 class DatasetLimpieza:
 
     def __init__(self, ruta):
@@ -156,6 +222,11 @@ class DatasetLimpieza:
 
         self.df, dec_corregidos = corregir_punto_decimal(self.df)
 
+        self.df, out_eliminados = eliminar_outliers(self.df)
+
+        self.df, log_fal = tratar_faltantes(self.df)
+
+        log_agr = agrupar_limpios(self.df)
 
         return {
             "archivo_entrada": archivo_entrada,
@@ -165,6 +236,7 @@ class DatasetLimpieza:
             "filas_entrada": self.filas_entrada,
             "filas_salida": int(len(self.df)),
             "duplicados": log_dup,
+            "valores_faltantes": log_fal,
             "formatos_fecha": log_fec,
             "formatos_telefono": log_tel,
             "emails": log_ema,
@@ -173,11 +245,14 @@ class DatasetLimpieza:
                 "estrategia": "eliminar valores fuera de +-3 desviaciones estandar despues de corregir puntos decimales",
                 "numerica_1": {
                     "n_puntos_decimales_corregidos": dec_corregidos[NUMERICA_1],
+                    "n_outliers_eliminados": out_eliminados[NUMERICA_1]
                 },
                 "numerica_2": {
                     "n_puntos_decimales_corregidos": dec_corregidos[NUMERICA_2],
+                    "n_outliers_eliminados": out_eliminados[NUMERICA_2]
                 }
             },
+            "agrupacion_datos_limpios": log_agr
         }
 
 
