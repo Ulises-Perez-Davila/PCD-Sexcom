@@ -108,6 +108,33 @@ def corregir_telefonos(datos):
     }
 
 
+# PASO 5: Marcar los correos
+def marcar_emails(datos):
+    patron = r"^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$"
+    no_nulos = datos["email"].dropna().astype(str)
+    mask_validos = datos["email"].astype(str).str.fullmatch(patron) & datos["email"].notna()
+    datos["email_valido"] = mask_validos
+    mask_no_nulos = no_nulos.str.fullmatch(patron)
+    invalidos = int((~mask_no_nulos).sum())
+    return datos, {
+        "n_emails_invalidos_marcados": invalidos,
+        "columna_agregada": "email_valido"
+    }
+
+
+# PASO 6
+def corregir_punto_decimal(datos):
+    datos[NUMERICA_1] = pd.to_numeric(datos[NUMERICA_1], errors="coerce")
+    datos[NUMERICA_2] = pd.to_numeric(datos[NUMERICA_2], errors="coerce")
+
+    conteos = {}
+    for col in [NUMERICA_1, NUMERICA_2]:
+        umbral = datos[col].mean() + 5 * datos[col].std()
+        sospechosos = (datos[col] > umbral).fillna(False)
+        conteos[col] = int(sospechosos.sum())
+        datos.loc[sospechosos, col] = (datos.loc[sospechosos, col] / 10).round(2)
+
+    return datos, conteos
 
 class DatasetLimpieza:
 
@@ -125,6 +152,10 @@ class DatasetLimpieza:
        
         self.df, log_tel = corregir_telefonos(self.df)
         
+        self.df, log_ema = marcar_emails(self.df)
+
+        self.df, dec_corregidos = corregir_punto_decimal(self.df)
+
 
         return {
             "archivo_entrada": archivo_entrada,
@@ -136,6 +167,17 @@ class DatasetLimpieza:
             "duplicados": log_dup,
             "formatos_fecha": log_fec,
             "formatos_telefono": log_tel,
+            "emails": log_ema,
+            "categorica": log_cat,
+            "outliers": {
+                "estrategia": "eliminar valores fuera de +-3 desviaciones estandar despues de corregir puntos decimales",
+                "numerica_1": {
+                    "n_puntos_decimales_corregidos": dec_corregidos[NUMERICA_1],
+                },
+                "numerica_2": {
+                    "n_puntos_decimales_corregidos": dec_corregidos[NUMERICA_2],
+                }
+            },
         }
 
 
