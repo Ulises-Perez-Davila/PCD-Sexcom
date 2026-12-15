@@ -54,6 +54,19 @@ Practica 4:
 
 Al revisar la cantidad de filas de la categoria mas alta y baja pudimos notar que hay mas filas en la columna alta que la baja, a pesar de estar divida entre mas fue mas grande, lo cual es interesante porque nos dice que el valor individual es lo suficientemente alto para lograr esto. Y con esto podemos decir que la cantidad de registros no significa mayor o menor promedio.
 
+Practica 5:
+Analizando los promedios limpios por categoria pudimos notar que el ranking cambio y se estabilizo por completo, quedando Teclado como la mas alta ($1,200.59) y Audifonos como la mas baja ($1,157.68). A pesar de haber eliminado casi el 11% de los registros por ruido y valores extremos, la diferencia entre todas las categorias se volvio minima, lo cual es interesante porque nos dice que los problemas que veiamos en practicas anteriores venian de los errores de captura y no del valor real de los productos. Con esto podemos decir que limpiar y estandarizar los datos es indispensable para que los promedios reflejen la realidad del dataset.
+
+Tratamiento de valores nulos:
+Criterio: Se eliminaron únicamente las filas irrecuperables con más de 3 columnas vacías (evaluando las 9 columnas originales). En las filas conservadas, se imputó con la mediana en las variables numéricas (para evitar el sesgo de valores extremos) y con la moda en la variable categórica.
+Filas afectadas: Se eliminaron 18 filas por exceso de nulos, y se imputaron 3,857 valores en monto_venta, 3,804 valores en minutos_en_sitio y 3,677 valores en producto.
+Tratamiento de outliers y punto decimal recorrido:
+Criterio: Primero se rescataron los valores capturados con el punto decimal recorrido una posición a la derecha (valores mayores a media + 5 desviaciones estandar, dividiéndolos entre 10 y redondeando a 2 decimales. Posteriormente, se eliminaron las filas que cayeron fuera de 3 desviaciones estándar muestrales.
+Filas afectadas: Se corrigió el punto decimal en 151 filas de monto_venta y 119 filas de minutos_en_sitio (270 en total). Luego, se eliminaron 4,405 filas por outliers en monto_venta y 3,522 filas por outliers en minutos_en_sitio (7,927 filas eliminadas en total).
+Tratamiento de fechas ambiguas y formatos mixtos:
+Criterio: Se tradujeron primero las fechas en español mediante expresiones regulares y se aplicó pd.to_datetime(..., format="mixed", errors="coerce") para parsear los distintos formatos al estándar YYYY-MM-DD HH:MM:SS. Para las fechas numéricas ambiguas donde tanto el día como el mes son menor o igual a 12, se mantuvo el criterio por defecto de pandas (dayfirst=False, formato estadounidense MM-DD-YYYY, mes primero).
+Filas afectadas: Se estandarizaron y corrigieron 9,617 filas en la columna timestamp (incluyendo los formatos mixtos y ambiguos).
+
 📦 **Aviso:** ya está disponible su dataset en `datos/` — `ventas_online-ruido_100.csv` (para pruebas rápidas) y `ventas_online-ruido_100000.csv` (el dataset real para sus prácticas). ¡Ya pueden empezar!
 
 ---

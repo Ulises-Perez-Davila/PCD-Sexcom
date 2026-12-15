@@ -1,6 +1,4 @@
-
 import pandas as pd
-import re
 import json
 
 RUTA_CSV = "../../datos/ventas_online-ruido_100000.csv"
@@ -100,34 +98,22 @@ def promedios(datos):
     }
 
 #PASO 5 y 6
-
 def val_col_STR(datos, columna, patron):
-    RE_EMAIL = re.compile(patron)
+    no_nulos = datos[columna].dropna().astype(str)
+    mask = no_nulos.str.fullmatch(patron)
 
-    valores = datos[columna]
-    ejemplos = []
-    nulos = 0
-    invalidos = 0
-    validos = 0
-
-    for c in valores:
-        if pd.isna(c) or str(c).strip() == "":
-            nulos += 1
-        elif RE_EMAIL.fullmatch(str(c)):
-            validos += 1
-        else:
-            ejemplos.append(str(c))
-            invalidos += 1
-
-    no_nulos = invalidos + validos
+    validos = int(mask.sum())
+    invalidos = int((~mask).sum())
+    no_nulos_total = validos + invalidos
+    ejemplos = no_nulos[~mask].head(5).tolist()
 
     return {
         "patron_usado": patron,
-        "total_no_nulos": no_nulos,
+        "total_no_nulos": no_nulos_total,
         "validos": validos,
         "invalidos": invalidos,
-        "porcentaje_invalidos": round((invalidos / no_nulos) * 100, 2) if no_nulos > 0 else 0,
-        "ejemplos_invalidos": ejemplos[:5]
+        "porcentaje_invalidos": round((invalidos / no_nulos_total) * 100, 2) if no_nulos_total > 0 else 0,
+        "ejemplos_invalidos": ejemplos
     }
 
 #PASO 7

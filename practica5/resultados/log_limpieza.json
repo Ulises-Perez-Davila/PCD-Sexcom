@@ -1,0 +1,84 @@
+{
+  "archivo_entrada": "ventas_online-ruido_100000.csv",
+  "archivo_salida": "ventas_online-limpio.csv",
+  "pareja": "Cazadores de bandides",
+  "seed": 1,
+  "filas_entrada": 103000,
+  "filas_salida": 92055,
+  "duplicados": {
+    "n_eliminados": 3000
+  },
+  "valores_faltantes": {
+    "estrategia": "Eliminar filas con mas de 3 columnas vacias, imputar mediana en numericas y moda en categorica",
+    "filas_eliminadas_por_nulos": 18,
+    "valores_imputados_numerica_1": 3857,
+    "valores_imputados_numerica_2": 3804,
+    "valores_imputados_categorica": 3677
+  },
+  "formatos_fecha": {
+    "n_fechas_corregidas": 9617,
+    "formato_destino": "YYYY-MM-DD HH:MM:SS",
+    "formatos_encontrados": [
+      "DD/MM/YYYY HH:MM",
+      "MM-DD-YYYY",
+      "DD de mes de YYYY",
+      "YYYYMMDD",
+      "DD-MM-YY HH:MM:SS"
+    ]
+  },
+  "formatos_telefono": {
+    "n_telefonos_corregidos": 9608,
+    "formato_destino": "XX-XXXX-XXXX",
+    "formatos_encontrados": [
+      "solo digitos",
+      "con espacios",
+      "+52 prefijo",
+      "(XX) XXXX-XXXX",
+      "truncado"
+    ]
+  },
+  "emails": {
+    "n_emails_invalidos_marcados": 7652,
+    "columna_agregada": "email_valido"
+  },
+  "categorica": {
+    "columna": "producto",
+    "n_valores_estandarizados": 5744,
+    "problemas_corregidos": [
+      "MAYUSCULAS",
+      "minusculas",
+      "espacios extra"
+    ]
+  },
+  "outliers": {
+    "estrategia": "eliminar valores fuera de +-3 desviaciones estandar despues de corregir puntos decimales",
+    "numerica_1": {
+      "n_puntos_decimales_corregidos": 151,
+      "n_outliers_eliminados": 4405
+    },
+    "numerica_2": {
+      "n_puntos_decimales_corregidos": 119,
+      "n_outliers_eliminados": 3522
+    }
+  },
+  "agrupacion_datos_limpios": {
+    "promedio_numerica_1_por_categoria": {
+      "Audifonos": 1157.68,
+      "Camara": 1186.43,
+      "Impresora": 1187.24,
+      "Laptop": 1196.22,
+      "Monitor": 1192.45,
+      "Mouse": 1188.25,
+      "Tablet": 1161.16,
+      "Teclado": 1200.59
+    },
+    "categoria_promedio_mas_alto": {
+      "valor": "Teclado",
+      "promedio": 1200.59
+    },
+    "categoria_promedio_mas_bajo": {
+      "valor": "Audifonos",
+      "promedio": 1157.68
+    }
+  }
+}

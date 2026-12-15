@@ -62,13 +62,11 @@
     },
     "categoria_promedio_mas_alto": {
       "valor": "laptop",
-      "promedio": 2675.35,
-      "filas": 240
+      "promedio": 2675.35
     },
     "categoria_promedio_mas_bajo": {
       "valor": "audifonos",
-      "promedio": 1408.57,
-      "filas": 237
+      "promedio": 1408.57
     }
   },
   "validacion_email": {
