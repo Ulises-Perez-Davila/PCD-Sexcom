@@ -73,6 +73,68 @@ Filas afectadas: Se estandarizaron y corrigieron 9,617 filas en la columna times
 
 ## Observaciones del profesor
 
+### Práctica 6 — evaluación (16-dic-2026)
+
+**Calificación: 0 / 100**
+
+Entregada el **20-Sep-2026 a las 00:37**, dentro del plazo (la entrega cerraba el lun 15-dic), así que no lleva penalización por retraso.
+
+**Lo que destaca:** La práctica 5 que sí entregaron salió en 100, con la corrección del accessor `.str` que les había costado puntos en la P4 ya aplicada. Eso es lo que cuenta para su Evaluación 3.
+
+**Observaciones:**
+
+1. **No hubo entrega de la práctica 6.** La carpeta `practica6/` sigue con el commit del andamiaje inicial del 20-sep: no está `eda_matplotlib.py`, ni `eda_estadisticas.json`, ni ninguna de las cuatro figuras.
+2. **Al ser opcional, este 0 no les resta.** Su Evaluación 3 se calcula con la presentación del proyecto y con la P5, que entregaron completa y en 100. El 0 queda solo como constancia de que la P6 no se entregó.
+3. Si les sirve para el proyecto: ya tienen el `ventas_online-limpio.csv` de la P5, que es justo el insumo de esta práctica. Las cuatro figuras del enunciado —histograma con la media, boxplot por categoría, tendencia por mes y hora, y scatter con el coeficiente— son material que se usa tal cual en una presentación.
+
+**Desglose:**
+
+| Criterio | Obtenido | Máximo |
+|---|:---:|:---:|
+| Nombres exactos de los entregables | 0 | 6 |
+| Requisitos de Git (3+ commits, rama integrada) | 0 | 7 |
+| Requisitos de código (4 funciones, matplotlib, sin seaborn) | 0 | 9 |
+| Encabezado del JSON: archivo, pareja, seed | 0 | 4 |
+| Las cuatro figuras (nombre literal y > 20 KB) | 0 | 18 |
+| `n_filas` (coincide con su propio CSV limpio) | 0 | 4 |
+| `estadisticas_numerica_1` (8 números + sesgo) | 0 | 12 |
+| `estadisticas_numerica_2` (8 números + sesgo) | 0 | 10 |
+| `outliers_iqr` (método IQR en las dos numéricas) | 0 | 12 |
+| `correlacion` (Pearson e interpretación) | 0 | 8 |
+| `tendencia_temporal` (mes, día y hora) | 0 | 7 |
+| `variables_derivadas` | 0 | 3 |
+| **Total** | **0** | **100** |
+
+### Práctica 5 — evaluación (16-dic-2026)
+
+**Calificación: 100 / 100**
+
+Entregada el **13-dic-2026 a las 22:01**, dentro del plazo (la entrega cerraba el lun 15-dic), así que no lleva penalización por retraso.
+
+**Práctica correcta.** Los 14 criterios salieron completos: el resultado coincide campo por campo con la solución de referencia de su tema y su semilla —conteos exactos y valores numéricos dentro de tolerancia— y el código cumple todos los requisitos. Nada que corregir.
+
+**Lo que destaca:** Práctica correcta en los catorce criterios, con 12 funciones y el CSV pasando las once verificaciones. Y esta vez sí usaron pandas vectorizado en vez del bucle fila por fila que les costó puntos en la P4: la corrección se nota.
+
+**Desglose:**
+
+| Criterio | Obtenido | Máximo |
+|---|:---:|:---:|
+| Nombres exactos de los 3 entregables | 8 | 8 |
+| Requisitos de Git (3+ commits, rama integrada) | 8 | 8 |
+| Requisitos de código (5 funciones, pandas) | 8 | 8 |
+| Encabezado de la bitácora | 4 | 4 |
+| El `{tema}-limpio.csv` releído y verificado | 16 | 16 |
+| `filas_entrada` / `filas_salida` y que las cuentas cuadren | 6 | 6 |
+| `duplicados` | 3 | 3 |
+| `categorica` (paso 2) | 7 | 7 |
+| `formatos_fecha` (paso 3) | 7 | 7 |
+| `formatos_telefono` (paso 4) | 6 | 6 |
+| `emails` (paso 5) | 4 | 4 |
+| `outliers` (pasos 6 y 7) | 10 | 10 |
+| `valores_faltantes` (paso 8) | 6 | 6 |
+| `agrupacion_datos_limpios` (paso 9) | 7 | 7 |
+| **Total** | **100** | **100** |
+
 ### Práctica 4 — evaluación (9-dic-2026)
 
 **Calificación: 94 / 100**
